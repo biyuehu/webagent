@@ -1,6 +1,6 @@
 {
   "name": "webagentx",
-  "description": "DSL-driven web AI agent for file operations, code modification, and command execution",
+  "description": "Use Claude, ChatGPT, or DeepSeek web chat as a local coding agent via clipboard — no API key or bill",
   "version": "1.4.5",
   "author": "ArimuraSena <i@arimuraromi.com>",
   "license": "GPL-3.0-only",
@@ -40,9 +40,11 @@
   },
   "keywords": [
     "ai-agent",
-    "dsl",
-    "file-operations",
-    "code-generation",
+    "coding-agent",
+    "clipboard",
+    "claude",
+    "chatgpt",
+    "deepseek",
     "cli",
     "bun",
     "typescript"

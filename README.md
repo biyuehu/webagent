@@ -6,24 +6,52 @@
   <img src="./images/logo.png" alt="Web Agent Logo" width="200" />
 </div>
 
-A lightweight, DSL-driven AI agent for file operations, code modification, and command execution — designed for web and client-side AI assistants.
+**Use the Claude, ChatGPT, DeepSeek, or Gemini web chat you already pay for as a local coding agent on your own files — no API key, no API bill.**
+
+`webagent` bridges your browser AI chat and your local repository: pack your files into the clipboard, paste into any web chat, copy the AI's structured response, and apply edits locally with interactive confirmation and Git-based undo.
+
+> **Package naming note**: This project is published as **`webagent`** on [crates.io](https://crates.io/crates/webagent) (Rust) and **`webagentx`** on [npm](https://www.npmjs.com/package/webagentx) (Node/Bun) due to registry naming availability. Both provide the same CLI and install the short aliases `wa` and `ro`.
+
+## The 15-Second Loop
+
+<div align="center">
+  <img src="./images/demo.gif" alt="Web Agent 15-Second Loop Demo" width="840" />
+</div>
+
+```text
+1. webagent pack src/auth.rs --goal "Fix expiry"          # Packs prompt + files -> clipboard
+2. Paste into Claude / ChatGPT / DeepSeek web chat        # AI replies with structured edits
+3. Copy the AI's response                                 # (TUI loop auto-detects clipboard)
+4. webagent apply                                         # Reviews & applies edits locally
+```
+
+## Safety by Default
+
+Running commands or modifying files from AI output shouldn't require blind trust:
+
+- **Explicit confirmation (default without `--allow-all`)**: Every dangerous operation (`DELETE` and `COMMAND`) pauses and asks for interactive confirmation before executing. Nothing is deleted or run in your shell unless you approve it (or explicitly pass `--allow-all`).
+- **Automatic Git undo**: Before applying changes, `webagent` saves a reverse Git patch snapshot in `.git/romi/undo` (disable with `--no-undo`). Run `webagent undo` anytime to roll back.
+- **Read-before-write guard**: If an AI response mixes `READ`/`EXISTS` and write operations on the same file in a single batch, the batch is rejected so edits aren't applied against stale context.
+
+## How It Compares
+
+- **vs. Repomix**: Repomix packs your codebase into a prompt and stops there. `webagent` packs context *and* applies the AI's edits, executes approved commands, copies outputs back for the next turn, and tracks undo snapshots.
+- **vs. Aider (`--copy-paste`)**: Aider requires a Python environment and its own agent workflow. `webagent` is a lightweight standalone CLI (single Rust binary or Node/Bun package) with a clipboard-watching TUI loop built for any web chat.
 
 ## Why Web Agent?
 
 Most AI coding assistants are either:
 
-- **Cloud-based**: Require API keys, network access, and recurring payments
+- **Cloud-based**: Require API keys, network access, and recurring per-token billing
 - **Heavy**: Packed with features you don't need, slow to start
 
 **Web Agent** is different:
 
-- **Works with any web AI** — Copy the generated prompt, paste it into your browser's AI chat (Claude, ChatGPT, DeepSeek, etc.), and let the AI respond with DSL commands
-- **Zero cost** — No API calls, no token billing, no network dependency
-- **Instant** — Runs locally with Bun, no server setup, no waiting
-- **Transparent** — You see every file change and command before it executes
+- **Works with any web AI** — Use the browser chat you already have (Claude, ChatGPT, DeepSeek, Gemini, etc.)
+- **Zero extra cost** — No API calls, no token billing
+- **Instant** — Runs locally as a native Rust binary or via Bun/Node, no server setup
+- **Transparent** — You see every file change and confirm dangerous commands before they execute
 - **Your data stays yours** — No telemetry, no cloud sync, no third-party servers
-
-It bridges the gap between "AI in the browser" and "files on your machine" — securely, offline, and free.
 
 ## Features
 
@@ -147,10 +175,10 @@ You are a specialized Rust reviewer.
 
 ## How It Works
 
-1. **Pack**: `webagentx pack` collects your code context, project structure, and system instructions into a prompt
+1. **Pack**: `webagent pack` collects your code context, project structure, and system instructions into a prompt
 2. **AI**: Copy the prompt to your browser AI (Claude, ChatGPT, DeepSeek, Gemini, etc.)
-3. **Apply**: The AI responds with DSL operations — copy that response, run `webagentx apply`
-4. **Review**: Confirm dangerous operations (DELETE, COMMAND, WRITE) before execution
+3. **Apply**: The AI responds with DSL operations — copy that response, run `webagent apply`
+4. **Review**: Confirm dangerous operations (`DELETE` and `COMMAND`) before execution
 
 The workflow is clipboard-based and works with any AI that can follow structured output formats.
 

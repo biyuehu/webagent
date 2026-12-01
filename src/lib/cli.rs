@@ -16,7 +16,7 @@ use crate::undo::{list_undo_patches, pop_undo_patch};
 #[derive(Parser)]
 #[command(
   name = "webagent",
-  version = "1.0.0",
+  version,
   about = "DSL-driven web AI agent for file operations, code modification, and command execution"
 )]
 pub struct Cli {
@@ -215,7 +215,7 @@ pub async fn run_cli() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     Some(Commands::Version) => {
-      println!("webagentx 1.0.0");
+      println!("webagent {}", env!("CARGO_PKG_VERSION"));
     }
 
     None => {

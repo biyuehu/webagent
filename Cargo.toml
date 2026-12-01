@@ -1,6 +1,6 @@
 [package]
 name = "webagent"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 authors = ["ArimuraSena <i@arimuraromi.com>"]
 description = "Use Claude, ChatGPT, or DeepSeek web chat as a local coding agent via clipboard — no API key or bill"
